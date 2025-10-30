@@ -1,0 +1,222 @@
+/*
+ * 1. Estilos Base y Reset
+ */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-color: #f7f3f1; /* Fondo suave y elegante */
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #a55a82; /* Tono de rosa/púrpura para títulos */
+    text-align: center;
+}
+
+a {
+    text-decoration: none;
+    color: #a55a82;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+/*
+ * 2. Estilos del Encabezado (Header) y Navegación
+ */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #a55a82;
+}
+
+nav ul {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    font-weight: 500;
+    color: #555;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #c985af; /* Rosa más claro al pasar el ratón */
+}
+
+/*
+ * 3. Estilos de la Sección Principal (Hero)
+ */
+.hero {
+    background: url('https://picsum.photos/seed/salon/1200/600') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+    /* Oscurecer la imagen para que el texto resalte */
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero * {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* Botón general */
+.btn {
+    display: inline-block;
+    background-color: #a55a82;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #c985af;
+}
+
+/*
+ * 4. Estilos de la Sección de Servicios
+ */
+.servicios {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.servicios-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap; /* Para que se adapte en pantallas pequeñas */
+}
+
+.servicio-card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    width: calc(33% - 30px); /* 3 columnas en escritorio */
+    min-width: 250px;
+    transition: transform 0.3s;
+}
+
+.servicio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.servicio-card h3 {
+    margin-top: 0;
+    color: #4a4a4a;
+}
+
+/*
+ * 5. Estilos de Contacto
+ */
+.contacto {
+    background-color: #eae1e8;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.contacto form {
+    max-width: 500px;
+    margin: 20px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contacto input[type="text"], 
+.contacto input[type="email"], 
+.contacto textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.contacto textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/*
+ * 6. Estilos del Pie de Página (Footer)
+ */
+footer {
+    background-color: #a55a82;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+/*
+ * 7. Media Queries (Adaptación Responsiva para Móviles)
+ */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        margin-top: 10px;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 80px 10px;
+    }
+
+    .servicio-card {
+        width: 100%; /* Una columna en móvil */
+        margin-bottom: 20px;
+    }
+
+    .servicios-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
